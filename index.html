@@ -1,22 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+  <div class="container"></div>
+  <style>
+    html,
+    body {
+      margin: 0;
+    }
+
+    .flair-anim {
+      opacity: 0;
+      height: 4rem;
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .container {
+      background: #282828;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</body>
+
+</html>
 <script src="script.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
-<div class="container"></div>
-<style>
-  html,
-  body {
-    margin: 0;
-  }
-  .flair-anim {
-    opacity: 0;
-    height: 4rem;
-    position: absolute;
-    user-select: none;
-    pointer-events: none;
-  }
-  .container {
-    background: #282828;
-    height: 100dvh;
-    position: relative;
-    overflow: hidden;
-  }
-</style>
