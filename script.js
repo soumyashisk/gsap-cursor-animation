@@ -18,7 +18,7 @@ container.addEventListener("pointermove", (e) => {
   const distance = Math.sqrt(
     (lastPos.x - e.clientX) ** 2 + (lastPos.y - e.clientY) ** 2,
   );
-  if (distance > 50 && distance < 55) {
+  if (distance > 60 && distance < 65) {
     currentPos = { x: e.clientX, y: e.clientY };
   }
   if (distance > 100) {
@@ -54,9 +54,11 @@ container.addEventListener("pointermove", (e) => {
       `.flair-anim.flair-${images[flairAnimIndex]}`,
     );
     const tl = gsap.timeline({ autoRemoveChildren: true });
-    imageEl.style.transition = "none";
-    imageEl.style.translate = currentPos.x + "px " + currentPos.y + "px";
-    imageEl.style.scale = 0.5;
+    tl.set(imageEl, {
+      x: currentPos.x,
+      y: currentPos.y,
+      scale: 0.5,
+    });
     tl.to(imageEl, {
       opacity: 1,
       x: e.clientX,
