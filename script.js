@@ -18,10 +18,10 @@ container.addEventListener("pointermove", (e) => {
   const distance = Math.sqrt(
     (lastPos.x - e.clientX) ** 2 + (lastPos.y - e.clientY) ** 2,
   );
-  if (distance > 60 && distance < 65) {
+  if (distance > 100 && distance < 135) { //what its work ?
     currentPos = { x: e.clientX, y: e.clientY };
   }
-  if (distance > 100) {
+  if (distance > 150) { // i change here
     const majorMovementDirection =
       (lastPos.x - e.clientX) ** 2 >= (lastPos.y - e.clientY) ** 2
         ? e.clientX - lastPos.x > 0
@@ -49,54 +49,59 @@ container.addEventListener("pointermove", (e) => {
     }
 
     lastPos.needsUpdate = true;
-    flairAnimIndex = (flairAnimIndex + 1) % 22;
+    flairAnimIndex = (flairAnimIndex + 1) % images.length;
     const imageEl = document.querySelector(
       `.flair-anim.flair-${images[flairAnimIndex]}`,
     );
     const tl = gsap.timeline({ autoRemoveChildren: true });
-    tl.set(imageEl, {
-      x: currentPos.x,
-      y: currentPos.y,
-      scale: 0.5,
-    });
-    tl.to(imageEl, {
-      opacity: 1,
-      x: e.clientX,
-      y: e.clientY,
-      duration: 0.5,
-    });
-    tl.to(
+    //Start
+    tl.set(
       imageEl,
       {
+        x: currentPos.x,
+        y: currentPos.y,
         scale: 1,
-        ease: "power4.out",
-        rotation: rotation / 2,
-        duration: 0.5,
-      },
-      "<",
-    );
+        opacity: 1,
+        rotation: -45,
+      });
+
+    //move with zoom in to zoom out
     tl.to(
       imageEl,
       {
-        y: "+=300",
-        duration: 1.5,
-        rotation,
-        ease: "power4.in",
+        x: e.clientX, //obj come to this point , i cant under stand the slide movement  with line no 21
+        y: e.clientY,
+        rotation: 0,
+        duration: 0.2,
+        ease: "power2.out",
+        keyframes: [
+          { scale: 1.15, duration: 0.15, ease: "power2.out" }, // you should try to random scaling with limitation
+          { scale: 1, duration: 0.05, ease: "power2.in" }
+        ]
       },
-      "-=0.5",
+      "<"
     );
+
+    //Falls
+    tl.to(
+      imageEl,
+      {
+        y: "+=400",
+        duration: 0.8,
+        rotation: rotation,
+        ease: "circ.in", // exploring gsap
+      },
+    );
+
+    //Fade Out
     tl.to(
       imageEl,
       {
         opacity: 0,
-        ease: "power4.in",
-        duration: 0.5,
+        duration: 0.4,
       },
       "-=0.4",
     );
-    // tl.to(imageEl, { opacity: 0,
-    //   y: "+=100px",
-    //   duration: 2,
-    // });
   }
 });
+// i think its done only need to set correct time adjustment
